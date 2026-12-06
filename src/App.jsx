@@ -42,7 +42,7 @@ setProfileData(prev => prev.filter(user => user.id !== id));
       }}>Reset</button>
       <div className="profile-cards">
           {
-       filteredProfile.length === 0 ?<p style = {{ padding: "20px" }}>No match</p>  : filteredProfile.map(pro => (
+       filteredProfile.length === 0 ?<p className = "no-data">No match</p>  : filteredProfile.map(pro => (
           <ProfileCard key = {pro.id} name = {pro.name} role = {pro.role} location = {pro.location} handleDelete={() => handleDelete(pro.id)}/>
         ))
       }
