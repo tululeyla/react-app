@@ -67,11 +67,17 @@ export default function App(){
   
 const [profileData, setProfileData] = useState(profile);
 
-const handleDelete = (id) => {
-
-setProfileData(prev => prev.filter(user => user.id !== id));
-
+useState(() => {
+  const handleDelete = (id) => {
+  setProfileData(prev => prev.filter(user => user.id !== id));
+  localStorage.getItem("profiles") && JSON.parse() ;
+  return ;
   }
+
+  
+}, []);
+
+ 
 
   const filteredProfile = profileData.filter(user => (user.name.toLowerCase().includes(searchQuery.toLowerCase()) || user.role.toLowerCase().includes(searchQuery.toLowerCase())) &&  ((locationFilter === "all" || user.location.toLowerCase() === locationFilter.toLowerCase())
   
