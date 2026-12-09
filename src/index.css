@@ -161,3 +161,8 @@ padding: 20px;
   font-size: 16px;
   margin-left: 10px;
 }
+.main-section {
+ max-width: 1000px;
+ margin: 40px auto;
+ font-family: sans-serif;
+}

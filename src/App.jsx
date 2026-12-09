@@ -73,6 +73,7 @@ useState(() => {
   localStorage.getItem("profiles") && JSON.parse() ;
   return ;
   }
+  
 
   
 }, []);
@@ -84,7 +85,7 @@ useState(() => {
     ) )
 
   return (
-    <main style = {{ maxWidth: "1000px", margin: "40px auto", fontFamily: "sans-serif" }}>
+    <main className = "main-section">
       <h1>React Practice Lab</h1>
       <p>Ready to build.</p>
       <input 
