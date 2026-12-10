@@ -166,3 +166,10 @@ padding: 20px;
  margin: 40px auto;
  font-family: sans-serif;
 }
+.location-filter {
+ margin-top: 10px;
+ padding: 10px;
+ background-color: #cab5b5;
+ border: 1px solid #ccc;
+ border-radius: 5px;
+}

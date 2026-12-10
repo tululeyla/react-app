@@ -93,7 +93,7 @@ useState(() => {
       placeholder="Search here..."
       onChange={(e) => setSearchQuery(e.target.value)}
       />
-      <select value={locationFilter} style = {{ marginTop: "10px", padding: "10px", backgroundColor: "#cab5b5", border: "1px solid #ccc", borderRadius: "5px" }} onChange={(e) => setLocationFilter(e.target.value)}>
+      <select value={locationFilter} className="location-filter" onChange={(e) => setLocationFilter(e.target.value)}>
         <option value="all">All Locations</option>
         {
         [...new Set(profileData.map(loc => loc.location.toLowerCase()))].map(loc => {
