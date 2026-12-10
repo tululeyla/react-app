@@ -114,6 +114,7 @@ useState(() => {
       }
       </div>
       <form
+      className = "profile-form"
       onSubmit = {(e) => {
         e.preventDefault();
         if(name.trim() === "" || role.trim() === "" || location.trim() === ""){
@@ -125,7 +126,7 @@ useState(() => {
         setRole("");
         setLocation("");
       }}
-      style={{padding: "20px"}}
+     
       >
         
         <input type="text" value={name} 
