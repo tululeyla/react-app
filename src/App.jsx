@@ -70,7 +70,6 @@ const [profileData, setProfileData] = useState(profile);
 useState(() => {
   const handleDelete = (id) => {
   setProfileData(prev => prev.filter(user => user.id !== id));
-  localStorage.getItem("profiles") && JSON.parse() ;
   return ;
   }
   
