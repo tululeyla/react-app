@@ -67,24 +67,18 @@ export default function App(){
   
 const [profileData, setProfileData] = useState(profile);
 
-useState(() => {
-  const handleDelete = (id) => {
-  setProfileData(prev => prev.filter(user => user.id !== id));
-  return ;
+const handleDelete = (id) => {
+
+setProfileData(prev => prev.filter(user => user.id !== id));
+
   }
-  
-
-  
-}, []);
-
- 
 
   const filteredProfile = profileData.filter(user => (user.name.toLowerCase().includes(searchQuery.toLowerCase()) || user.role.toLowerCase().includes(searchQuery.toLowerCase())) &&  ((locationFilter === "all" || user.location.toLowerCase() === locationFilter.toLowerCase())
   
     ) )
 
   return (
-    <main className = "main-section">
+    <main style = {{ maxWidth: "1000px", margin: "40px auto", fontFamily: "sans-serif" }}>
       <h1>React Practice Lab</h1>
       <p>Ready to build.</p>
       <input 
@@ -92,11 +86,11 @@ useState(() => {
       placeholder="Search here..."
       onChange={(e) => setSearchQuery(e.target.value)}
       />
-      <select value={locationFilter} className="location-filter" onChange={(e) => setLocationFilter(e.target.value)}>
+      <select value={locationFilter} style = {{ marginTop: "10px", padding: "10px", backgroundColor: "#cab5b5", border: "1px solid #ccc", borderRadius: "5px" }} onChange={(e) => setLocationFilter(e.target.value)}>
         <option value="all">All Locations</option>
         {
         [...new Set(profileData.map(loc => loc.location.toLowerCase()))].map(loc => {
-        const filteredLoc = loc.split(/\s+/).map(word => word[0].toUpperCase() + word.slice(1)).join(" ");
+        const filteredLoc =  loc.split(/\s+/).map(word => word[0].toUpperCase() + word.slice(1)).join(" ")
          return <option key = {filteredLoc} value={filteredLoc}>{filteredLoc}</option>
         })
         }
@@ -113,7 +107,6 @@ useState(() => {
       }
       </div>
       <form
-      className = "profile-form"
       onSubmit = {(e) => {
         e.preventDefault();
         if(name.trim() === "" || role.trim() === "" || location.trim() === ""){
@@ -125,7 +118,7 @@ useState(() => {
         setRole("");
         setLocation("");
       }}
-     
+      style={{padding: "20px"}}
       >
         
         <input type="text" value={name} 
@@ -149,4 +142,4 @@ useState(() => {
      
     </main>
   );
-}
+} 
